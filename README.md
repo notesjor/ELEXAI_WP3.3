@@ -4,6 +4,8 @@ This repository contains tools, helper scripts, and documented example workflows
 
 The tools are **under active development**. Workflows in WP3.3 may also be implemented with different scripts or with manual preprocessing, and these tools do not cover every possible dictionary format or processing step. Where a task appears possible according to an XML schema or Lex0 model, a real dataset may still reveal practical limits, for example missing values, unexpected markup, ambiguous associations, or data that is too sparse. The examples are therefore demonstrations and starting points, not a claim that every lexical task can be generated reliably for every resource.
 
+If you have any problems, ideas, or suggestions for improvement, please feel free to send me an email: ruediger@ids-mannheim.de
+
 ## Repository projects
 
 ### XML DOM Treeshaker
@@ -12,11 +14,15 @@ The tools are **under active development**. Workflows in WP3.3 may also be imple
 
 It is typically used to reserve a percentage of entries, senses, examples, relations, or citations for evaluation while keeping the remainder available for training. Sampling is applied per input XML file.
 
+**Note:** You can download prebuild binary files (windows / macOS, linux) from the [`GitHub-Tag-Page`](https://github.com/notesjor/ELEXAI_WP3.3/tags).
+
 ### XML to training data
 
 [`IDS.ELEXAI.Xml2Trainingdata`](Tools/IDS.ELEXAI.Xml2Trainingdata/README.md), invoked as `xml2td`, converts XML files into JSON objects with `system`, `user`, and `assistant` messages. A JSON task template connects XPath rules to placeholders in the messages.
 
 The task templates in `ExampleData` show that this is not limited to one fixed prompt. The same resource can supply inputs for definition, example-generation, synonymy, antonymy, hypernymy, hyponymy, polysemy, reverse-lookup, sense assignment, and other lexicographic tasks. Template content can extract local XML, or use another dictionary directory as a lookup resource.
+
+**Note:** You can download prebuild binary files (windows / macOS, linux) from the [`GitHub-Tag-Page`](https://github.com/notesjor/ELEXAI_WP3.3/tags).
 
 ### XML toolbox
 
@@ -67,6 +73,7 @@ A typical stage flow is:
 1. `00-to-01.sh` uses `shake` with `sampling_wikitonary.json` to create reproducible `train` and `eval` sets. The configuration combines hold-outs for entries and for lexical structures such as definitions, senses, examples, and relation types.
 2. `01-to-02.sh` prepares the hold-out/training XML for the next stage. This can include splitting or otherwise normalizing the dictionary data into forms that are convenient for XPath-based conversion.
 3. `02-to-03.sh` applies the `task_*.json` templates with `xml2td`. These templates generate separate task datasets rather than one generic prompt format.
+4. `03-CLEAN.sh` remove all useless trainingdata. **Here's a note**: I've left a few of the tasks in place for this example. In our real-world example, IDS-NEO, I later deleted tasks that weren’t productive. This can happen, for example, when you generate queries using the XML schema and then realize that the actual data doesn’t yield what you expected. An example of this can be found on Wiktionary: task_hyponymy\prompts.
 
 The Wiktionary task templates cover, for example:
 
@@ -89,6 +96,7 @@ A typical stage flow is:
 1. `00-to-01.sh` runs `shake` with `sampling_neo.json` on `00-RAWDATA/neo_lr.xml`. Fixed sampling rules assign entries and selected senses, citations, and lexical relations to `train` and `eval`.
 2. `01-to-02.sh` uses [`split_xml_dictionary2entries.py`](Tools/IDS.ELEXAI.XmlPythonScripts/split_xml_dictionary2entries.py) on both hold-out sides. The XPath `//entry` extracts one entry per XML file below `02-SPLITED/eval` and `02-SPLITED/train`.
 3. `02-to-03.sh` runs `xml2td` for the task templates. It creates a separate output directory for every task, so the same entries can be used for different supervised-learning scenarios.
+4. `03-CLEAN.sh` remove all useless trainingdata. 
 
 The IDS_NEO example includes templates for:
 
