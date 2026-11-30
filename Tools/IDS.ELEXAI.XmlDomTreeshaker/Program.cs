@@ -67,7 +67,18 @@ namespace IDS.ELEXAI.XmlDomTreeshaker
     private static void CreateEmptyConfiguration()
     {
       using var fs = new FileStream("template.json", FileMode.Create, FileAccess.Write);
-      System.Text.Json.JsonSerializer.Serialize(fs, new Configuration());
+      System.Text.Json.JsonSerializer.Serialize(fs, new Configuration
+      {
+        Seed = "42",
+        Rules = new List<Rule>
+        {
+          new Rule
+          {
+            Xpath = "/root/element",
+            SamplingRate = 5
+          }
+        }
+      });
     }
 
     private static void ValidateOutput(string output)

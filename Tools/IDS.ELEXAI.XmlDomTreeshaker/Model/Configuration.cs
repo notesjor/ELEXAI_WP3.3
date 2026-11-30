@@ -13,6 +13,6 @@ namespace IDS.ELEXAI.XmlDomTreeshaker.Model
     public string Seed { get; set; } = "1337021632";
 
     [JsonPropertyName("rules")]
-    public Rule[] Rules { get; set; } = [];
+    public IEnumerable<Rule> Rules { get; set; } = [];
   }
 }
