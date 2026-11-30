@@ -1,0 +1,26 @@
+{
+  "messages": [{
+      "role": "system",
+      "content": "You are an experienced lexicographer who is completing the following task with the goal of later creating a dictionary entry based on this data."
+    }, {
+      "role": "user",
+      "content": "List the documented antonyms for this entry and meaning.\nEntry: {entry.text}\nDefinitions:\n{definition[all].text}",
+      "rules": [{
+          "name": "entry",
+          "xpath": "//*[local-name()='title']"
+        }, {
+          "name": "definition",
+          "xpath": "//*[local-name()='def']"
+        }
+      ]
+    }, {
+      "role": "assistant",
+      "content": "{antonym[all].text}",
+      "rules": [{
+          "name": "antonym",
+          "xpath": "//*[local-name()='xr' and @type='antonymy']/*[local-name()='ref']"
+        }
+      ]
+    }
+  ]
+}

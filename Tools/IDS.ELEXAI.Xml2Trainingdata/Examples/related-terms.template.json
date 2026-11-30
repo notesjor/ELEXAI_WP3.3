@@ -1,0 +1,26 @@
+{
+  "messages": [{
+      "role": "system",
+      "content": "You are an experienced lexicographer who is completing the following task with the goal of later creating a dictionary entry based on this data."
+    }, {
+      "role": "user",
+      "content": "List terms that are lexically related to this entry without claiming that they are synonyms or antonyms.\nEntry: {entry.text}\nDefinitions:\n{definition[all].text}",
+      "rules": [{
+          "name": "entry",
+          "xpath": "//*[local-name()='title']"
+        }, {
+          "name": "definition",
+          "xpath": "//*[local-name()='def']"
+        }
+      ]
+    }, {
+      "role": "assistant",
+      "content": "{related[all].text}",
+      "rules": [{
+          "name": "related",
+          "xpath": "//*[local-name()='xr' and @type='related']/*[local-name()='ref']"
+        }
+      ]
+    }
+  ]
+}

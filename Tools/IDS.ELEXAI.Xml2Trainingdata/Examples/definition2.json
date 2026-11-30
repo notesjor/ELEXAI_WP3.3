@@ -1,0 +1,32 @@
+{
+  "messages": [{
+      "role": "system",
+      "content": "You are an experienced lexicographer who is completing the following task with the goal of later creating a dictionary entry based on this data."
+    }, {
+      "role": "user",
+      "content": "Write precise lexical definitions for the following entry. Use the grammatical information and the attested examples as evidence.\nEntry: {entry.text}\nPart of speech: {pos.text}\nGender: {gender.text}\nAttested examples:\n{example[all].text}",
+      "rules": [{
+          "name": "entry",
+          "xpath": "//*[local-name()='title']"
+        }, {
+          "name": "pos",
+          "xpath": "//*[local-name()='gram' and @type='pos']"
+        }, {
+          "name": "gender",
+          "xpath": "//*[local-name()='gram' and @type='gender']"
+        }, {
+          "name": "example",
+          "xpath": "//*[local-name()='cit' and @type='example']/*[local-name()='quote']"
+        }
+      ]
+    }, {
+      "role": "assistant",
+      "content": "{definition[all].text}",
+      "rules": [{
+          "name": "definition",
+          "xpath": "//*[local-name()='def']"
+        }
+      ]
+    }
+  ]
+}

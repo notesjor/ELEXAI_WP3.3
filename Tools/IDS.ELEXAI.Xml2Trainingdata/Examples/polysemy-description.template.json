@@ -1,0 +1,26 @@
+{
+  "messages": [{
+      "role": "system",
+      "content": "You are an experienced lexicographer who is completing the following task with the goal of later creating a dictionary entry based on this data."
+    }, {
+      "role": "user",
+      "content": "List and distinguish all documented meanings of the following entry. Present only the distinct lexical meanings, in the order of their sense numbers.\nEntry: {entry.text}\nPart of speech: {pos.text}",
+      "rules": [{
+          "name": "entry",
+          "xpath": "//*[local-name()='title']"
+        }, {
+          "name": "pos",
+          "xpath": "//*[local-name()='gram' and @type='pos']"
+        }
+      ]
+    }, {
+      "role": "assistant",
+      "content": "{sense[all].text}",
+      "rules": [{
+          "name": "sense",
+          "xpath": "//*[local-name()='def']"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "messages": [{
+      "role": "system",
+      "content": "You are an experienced lexicographer who is completing the following task with the goal of later creating a dictionary entry based on this data."
+    }, {
+      "role": "user",
+      "content": "You are searching for synonymys for this entry\n{entry.text}\n{definition[all].text}",
+      "rules": [{
+          "name": "entry",
+          "xpath": "//*[local-name()='title']"
+        }, {
+          "name": "definition",
+          "xpath": "//*[local-name()='def']",
+          "lookup": ".",
+          "lookupIdXpath": "//*[local-name()='title']"
+        }
+      ]
+    }, {
+      "role": "assistant",
+      "content": "{synonymy[all].text}",
+      "rules": [{
+          "name": "synonymy",
+          "xpath": "//*[local-name()='xr' and @type='synonymy']/*[local-name()='ref']"
+        }
+      ]
+    }
+  ]
+}

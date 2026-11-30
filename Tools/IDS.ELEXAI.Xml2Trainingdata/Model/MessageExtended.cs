@@ -8,7 +8,7 @@ namespace IDS.ELEXAI.Xml2Trainingdata.Model;
 public class MessageExtended : Message
 {
   private static readonly Regex TemplateExpression = new(
-    @"\{(?<name>[A-Za-z_][\w.-]*)(?:\[(?<selector>all|\d+)\])?(?:\.(?<property>text))?\}",
+    @"\{(?<name>[A-Za-z_][\w.-]*?)(?:\[(?<selector>all|\d+)\])?(?:\.(?<property>text))?\}",
     RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
   [JsonPropertyName("rules")]

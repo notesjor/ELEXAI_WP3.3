@@ -18,8 +18,4 @@
     <ProjectReference Include="..\IDS.ELEXAI.XmlToolbox\IDS.ELEXAI.XmlToolbox.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Examples\" />
-  </ItemGroup>
-
 </Project>

@@ -1,0 +1,23 @@
+{
+  "messages": [{
+      "role": "system",
+      "content": "You are an experienced lexicographer who is completing the following task with the goal of later creating a dictionary entry based on this data."
+    }, {
+      "role": "user",
+      "content": "Identify the German dictionary entry described by the following definition or definitions. Return only the lemma.\nDefinitions:\n{definition[all].text}",
+      "rules": [{
+          "name": "definition",
+          "xpath": "//*[local-name()='def']"
+        }
+      ]
+    }, {
+      "role": "assistant",
+      "content": "{entry.text}",
+      "rules": [{
+          "name": "entry",
+          "xpath": "//*[local-name()='title']"
+        }
+      ]
+    }
+  ]
+}
