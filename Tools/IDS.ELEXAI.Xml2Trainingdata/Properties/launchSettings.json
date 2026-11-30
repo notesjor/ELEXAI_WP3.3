@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "IDS.ELEXAI.Xml2Trainingdata": {
+      "commandName": "Project",
+      "commandLineArgs": "task_definition-from-selected-citation.json 02-SPLITED 03-TASKS/task_definition-from-selected-citation",
+      "workingDirectory": "C:\\Users\\Jan\\Desktop\\data"
+    }
+  }
+}
